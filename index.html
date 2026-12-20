@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Formula Sheet Builder helps students instantly generate clean, printable Mathematics and Physics formula sheets with explanations and variable definitions."
+  />
+  <meta name="theme-color" content="#3b5bdb" />
+  <title>Formula Sheet Builder — Math &amp; Physics Study Sheets</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b5bdb'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='34' font-weight='700'%3E%CE%A3%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <button
+        type="button"
+        class="brand"
+        id="brand-home-btn"
+        aria-label="Formula Sheet Builder Home"
+      >
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-text">
+          <span class="brand-title">Formula Sheet Builder</span>
+          <span class="brand-subtitle">Math &amp; Physics Revision Studio</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <span class="chapter-count-pill" id="total-chapters-badge" aria-live="polite">
+          12 Chapters
+        </span>
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle light / dark theme"
+        >
+          <svg
+            class="icon icon-moon"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg
+            class="icon icon-sun"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <!-- Hero & Chapter Search Controls -->
+    <section class="hero-panel no-print" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Offline-ready • Instant • Print to PDF</p>
+        <h1 id="hero-heading">Build a clean formula sheet in seconds</h1>
+        <p class="hero-description">
+          Choose a subject or search any chapter in Mathematics or Physics to get organized formulas,
+          plain-language explanations, and clear SI unit variable definitions.
+        </p>
+      </div>
+
+      <!-- Subject Filter Tabs -->
+      <div class="subject-filter" role="tablist" aria-label="Filter chapters by subject">
+        <button
+          type="button"
+          class="subject-tab is-active"
+          role="tab"
+          aria-selected="true"
+          data-subject="All"
+        >
+          All Chapters
+        </button>
+        <button
+          type="button"
+          class="subject-tab"
+          role="tab"
+          aria-selected="false"
+          data-subject="Mathematics"
+        >
+          Mathematics
+        </button>
+        <button
+          type="button"
+          class="subject-tab"
+          role="tab"
+          aria-selected="false"
+          data-subject="Physics"
+        >
+          Physics
+        </button>
+      </div>
+
+      <!-- Search Form -->
+      <form id="search-form" class="search-form" novalidate autocomplete="off">
+        <div class="search-input-group">
+          <label for="chapter-input" class="visually-hidden">Chapter name</label>
+          <div class="combobox-wrap">
+            <svg
+              class="search-icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="chapter-input"
+              class="search-input"
+              placeholder="Search a chapter (e.g., Kinematics, Quadratic, Optics)..."
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="suggestions-list"
+              maxlength="100"
+            />
+            <button
+              type="button"
+              class="clear-input-btn"
+              id="clear-input-btn"
+              aria-label="Clear search text"
+              hidden
+            >
+              ×
+            </button>
+            <ul
+              id="suggestions-list"
+              class="suggestions-list"
+              role="listbox"
+              aria-label="Matching chapters"
+              hidden
+            ></ul>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="generate-btn">
+            Generate Sheet
+          </button>
+        </div>
+
+        <!-- Inline Validation / Feedback Message -->
+        <div
+          id="feedback-box"
+          class="feedback-box"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        ></div>
+      </form>
+
+      <!-- Popular Chapters Quick Select -->
+      <div class="quick-select" aria-label="Quick select chapters">
+        <div class="quick-select-header">
+          <span class="quick-select-label" id="quick-select-label">Available chapters</span>
+          <span class="quick-select-hint">Click any chip to generate instantly</span>
+        </div>
+        <div id="chapter-chips" class="chapter-chips"></div>
+      </div>
+    </section>
+
+    <!-- Generated Formula Sheet Section -->
+    <section
+      id="sheet-section"
+      class="sheet-section"
+      aria-live="polite"
+      aria-labelledby="sheet-title"
+      hidden
+    >
+      <!-- Sheet Action Bar (Hidden on Print) -->
+      <div class="sheet-toolbar no-print">
+        <div class="toolbar-left">
+          <label for="formula-filter-input" class="visually-hidden">Filter formulas in this sheet</label>
+          <input
+            type="search"
+            id="formula-filter-input"
+            class="toolbar-filter-input"
+            placeholder="Filter formulas in this chapter..."
+            maxlength="80"
+          />
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-secondary" id="toggle-custom-form-btn">
+            + Add Formula
+          </button>
+          <button type="button" class="btn btn-secondary" id="copy-sheet-btn">
+            Copy Sheet
+          </button>
+          <button type="button" class="btn btn-primary" id="print-sheet-btn">
+            Print / Save PDF
+          </button>
+          <button type="button" class="btn btn-ghost" id="reset-sheet-btn">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Add Custom Formula Panel -->
+      <div id="custom-formula-panel" class="custom-formula-panel no-print" hidden>
+        <div class="custom-panel-header">
+          <h2>Add a custom formula to this chapter</h2>
+          <button
+            type="button"
+            class="icon-btn icon-btn-sm"
+            id="close-custom-form-btn"
+            aria-label="Close add formula form"
+          >
+            ×
+          </button>
+        </div>
+        <p class="custom-panel-note">
+          Custom formulas are saved locally in your browser (<code>localStorage</code>) and included when you print.
+        </p>
+
+        <form id="custom-formula-form" class="custom-form" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="custom-name">Formula Name <span class="req">*</span></label>
+              <input
+                type="text"
+                id="custom-name"
+                placeholder="e.g., Impulse–Momentum Theorem"
+                maxlength="100"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="custom-subtopic">Sub-topic (Optional)</label>
+              <input
+                type="text"
+                id="custom-subtopic"
+                placeholder="e.g., My Notes"
+                maxlength="80"
+              />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="custom-expression">Formula Expression <span class="req">*</span></label>
+            <input
+              type="text"
+              id="custom-expression"
+              class="math-input"
+              placeholder="e.g., J = F · Δt = Δp"
+              maxlength="200"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="custom-explanation">Short Explanation <span class="req">*</span></label>
+            <textarea
+              id="custom-explanation"
+              rows="2"
+              placeholder="Briefly describe what this formula means and when to use it."
+              maxlength="400"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="custom-variables">
+              Variable Definitions <span class="field-hint">(Optional — one per line: <code>symbol = meaning (unit)</code>)</span>
+            </label>
+            <textarea
+              id="custom-variables"
+              rows="3"
+              placeholder="J = Impulse (N·s)&#10;F = Average net force (N)&#10;Δt = Time interval (s)"
+              maxlength="800"
+            ></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="custom-note">Note / Common Mistake (Optional)</label>
+            <input
+              type="text"
+              id="custom-note"
+              placeholder="e.g., Use consistent SI units before substituting."
+              maxlength="250"
+            />
+          </div>
+
+          <div id="custom-form-error" class="feedback-box feedback-error" role="alert" hidden></div>
+
+          <div class="custom-form-actions">
+            <button type="submit" class="btn btn-primary">Save Formula</button>
+            <button type="button" class="btn btn-ghost" id="cancel-custom-form-btn">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Printable Sheet Document -->
+      <article class="sheet-paper" id="sheet-paper">
+        <header class="sheet-header">
+          <div class="sheet-meta-row">
+            <span id="sheet-subject-badge" class="subject-badge"></span>
+            <span id="sheet-formula-count" class="count-meta"></span>
+          </div>
+          <h2 id="sheet-title" class="sheet-title"></h2>
+          <p id="sheet-summary" class="sheet-summary"></p>
+        </header>
+
+        <div id="sheet-body" class="sheet-body"></div>
+
+        <footer class="sheet-footer">
+          <span>Generated with Formula Sheet Builder</span>
+          <span id="sheet-generated-date"></span>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Empty / Welcome Overview Grid (Visible when no sheet is active) -->
+    <section id="overview-section" class="overview-section no-print" aria-labelledby="overview-heading">
+      <div class="overview-header">
+        <h2 id="overview-heading">Explore Formula Library</h2>
+        <p>Pick any chapter below to view its organized formula sheet, ready for revision or printing.</p>
+      </div>
+      <div id="overview-grid" class="overview-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <p>
+        <strong>Formula Sheet Builder</strong> — Built for fast, distraction-free Mathematics &amp; Physics revision.
+      </p>
+      <p class="footer-note">
+        Works 100% offline • No account required • Press <kbd>Ctrl</kbd>+<kbd>P</kbd> / <kbd>⌘</kbd>+<kbd>P</kbd> to save as PDF
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="formulas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
